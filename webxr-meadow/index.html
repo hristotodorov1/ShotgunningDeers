@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>WebXR Поляна — Meta Quest 3 & Desktop 3D</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%232e7d47'/><path d='M16 44 Q32 22 48 44 Z' fill='%2388e070'/></svg>" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="crosshair" class="crosshair" aria-hidden="true">
+    <svg viewBox="0 0 48 48" width="44" height="44">
+      <circle cx="24" cy="24" r="13" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="1.6" stroke-dasharray="14 6.4" />
+      <line x1="24" y1="3" x2="24" y2="10" stroke="rgba(255,255,255,0.92)" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="24" y1="38" x2="24" y2="45" stroke="rgba(255,255,255,0.92)" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="3" y1="24" x2="10" y2="24" stroke="rgba(255,255,255,0.92)" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="38" y1="24" x2="45" y2="24" stroke="rgba(255,255,255,0.92)" stroke-width="1.8" stroke-linecap="round" />
+      <circle cx="24" cy="24" r="1.9" fill="#6ee787" />
+      <g class="hit-x" stroke="#ff3b47" stroke-width="2.2" stroke-linecap="round">
+        <line x1="15" y1="15" x2="19.5" y2="19.5" />
+        <line x1="33" y1="15" x2="28.5" y2="19.5" />
+        <line x1="15" y1="33" x2="19.5" y2="28.5" />
+        <line x1="33" y1="33" x2="28.5" y2="28.5" />
+      </g>
+    </svg>
+  </div>
+
+  <div id="hud" class="hud">
+    <div class="hud-header">
+      <div>
+        <h1>WebXR Поляна</h1>
+        <p id="xr-status" class="status-badge">Проверка на WebXR...</p>
+      </div>
+      <button id="btn-toggle-hud" class="icon-btn" title="Скрий / покажи панела">✕</button>
+    </div>
+
+    <div class="hud-section">
+      <div class="label">Време на деня</div>
+      <div class="btn-group" id="time-presets">
+        <button data-preset="morning" class="chip">Утро</button>
+        <button data-preset="noon" class="chip active">Обяд</button>
+        <button data-preset="sunset" class="chip">Залез</button>
+        <button data-preset="night" class="chip">Нощ</button>
+      </div>
+    </div>
+
+    <div class="hud-section row">
+      <button id="btn-mode" class="action-btn">Режим: Разходка (WASD)</button>
+      <button id="btn-audio" class="action-btn secondary">Звук: Изкл</button>
+    </div>
+
+    <div class="hud-section row">
+      <button id="btn-hitboxes" class="action-btn">Хитбоксове: Изкл</button>
+    </div>
+
+    <div class="hud-section" id="vr-actions">
+      <button id="btn-enter-vr" class="vr-btn" disabled>Зареждане на WebXR...</button>
+    </div>
+
+    <div class="controls-hint" id="controls-hint">
+      <strong>На компютър:</strong> Кликнете в екрана за оглед с мишката без курсор (<code>Esc</code> за меню), <code>W A S D</code> за ходене, клик или <code>Space</code> за стрелба, <code>Shift</code> за спринт.<br />
+      <strong>На Meta Quest 3:</strong> Ляв стик за движение, десен стик за завъртане, десен спусък за стрелба, ляв спусък към земята за телепортация, <code>B/Y</code> за смяна на часа.
+    </div>
+  </div>
+
+  <button id="btn-show-hud" class="show-hud-btn hidden">Меню</button>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
